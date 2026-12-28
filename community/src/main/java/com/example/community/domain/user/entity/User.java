@@ -1,0 +1,93 @@
+package com.example.community.domain.user.entity;
+
+import com.example.community.domain.common.BaseTimeEntity;
+import com.example.community.domain.user.enums.UserRole;
+import com.example.community.domain.user.enums.UserStatus;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "users")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class User extends BaseTimeEntity {
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
+    private Long id;
+
+    @Column(name = "student_id", unique = true, nullable = false)
+    private Long studentId;
+
+    @Column(name = "hashed_pw", nullable = false)
+    private String hashedPw;
+
+    @Column(nullable = false, length = 50)
+    private String name;
+
+    @Column(nullable = false)
+    private String school;
+
+    @Column(unique = true, nullable = false, length = 50)
+    private String nickname;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserStatus status = UserStatus.PENDING;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserRole role = UserRole.USER;
+
+    @Column(name = "certificate_url", nullable = false)
+    private String certificateUrl;
+
+    @Column(name = "approved_at")
+    private LocalDateTime approvedAt;
+
+    public static User createPendingUser(
+            Long studentId,
+            String hashedPw,
+            String name,
+            String school,
+            String nickname,
+            String certificateUrl
+    ) {
+        User user = new User();
+        user.studentId = studentId;
+        user.hashedPw = hashedPw;
+        user.name = name;
+        user.school = school;
+        user.nickname = nickname;
+        user.certificateUrl = certificateUrl;
+        user.status = UserStatus.PENDING;
+        user.role = UserRole.USER;
+        return user;
+    }
+
+    public boolean isApproved() {
+        return this.status == UserStatus.APPROVED;
+    }
+
+    public boolean isLoginBlocked() {
+        return this.status == UserStatus.PENDING
+                || this.status == UserStatus.REJECTED
+                || this.status == UserStatus.BANNED;
+    }
+
+    public void approve(LocalDateTime approvedAt) {
+        this.status = UserStatus.APPROVED;
+        this.approvedAt = approvedAt;
+    }
+
+    public void reject() {
+        this.status = UserStatus.REJECTED;
+        this.approvedAt = null;
+    }
+
+    public void ban() {
+        this.status = UserStatus.BANNED;
+    }
+}
