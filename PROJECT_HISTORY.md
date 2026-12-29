@@ -31,3 +31,11 @@ AuthController, AuthService, JwtAuthenticationFilter, JwtTokenProvider, Security
 
 - 새 아카이브: [backend-study-archive](https://github.com/b-jongwon/backend-study-archive)
 - [LikeLion-KNU/14th_BE_Study_Team2](https://github.com/LikeLion-KNU/14th_BE_Study_Team2) → `community/`, 기준 커밋 `3301329b4d83b877c7c005f52ae84f820e66cce8` (2026-05-27)
+
+
+## 2026-12-29 · 추가 확인
+## 2026-12-29 · 데스크톱 대조
+
+### 인증과 인가의 경계
+
+로컬 브랜치는 1ad0616에 머물러 있었다. 요청이 보안 필터에 들어왔을 때 인증 객체가 이미 존재하는지 확인하고 SecurityContext에 인증을 설정하는 흐름을 필터 코드에서 확인했다. 회원가입·로그인·로그아웃 변경은 본인 계정의 PR 4번으로 검토할 수 있다. REST API 발표는 ACT-018로 분리했다.

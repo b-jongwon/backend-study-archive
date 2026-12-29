@@ -1,0 +1,25 @@
+{
+  "id": "ACT-006",
+  "checked": "2026-12-29",
+  "upstream": [
+    {
+      "original": "https://github.com/LikeLion-KNU/14th_BE_Study_Team2",
+      "folder": "community",
+      "commit": "3301329b4d83b877c7c005f52ae84f820e66cce8",
+      "commit_date": "2026-05-27"
+    },
+    {
+      "source": "desktop review",
+      "activity": "ACT-006",
+      "date": "2026-12-29",
+      "see": "DESKTOP_SOURCES.json"
+    }
+  ],
+  "files": {
+    "DESKTOP.md": "1b3ea8f17f34fe81f488945939977a9714d48e5a9f6b49c046ac01fb38411642",
+    "PROJECT_HISTORY.md": "46b863c198b671591e4a474807a485f1cb41396e994b53c12bfba80c4ea0c663",
+    "README.md": "ad744dbf6842cdd76cb066174f11960c0da9279c650ad1f1a4455d3a0f86930c",
+    "SOURCES.json": "4abee733a438a5a1a7477a52027f24069a9e0c4b7eb5e390b40df8f8ead615fc"
+  },
+  "base_archive": "ae9a5154778406a64045ee291740aaf1522832ea"
+}
